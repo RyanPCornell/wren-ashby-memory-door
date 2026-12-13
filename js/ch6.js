@@ -142,10 +142,10 @@ async function sceneRead() {
     ['ada', '“' + B('Boondoggle') + '. Noun. Work that looks useful, and isn’t.”', { shot: AS }],
     ['wren', 'I haven’t read you that one yet.', { shot: WS, face: ['wren', { surprised: 0.7, happy: 0.4 }] }],
     ['ada', 'No. It’s the next one down. I can see it from here.', { shot: AS, face: ['ada', { surprised: 0.4, happy: 0.6 }] }],
-    [null, 'They looked at each other. Then Ada took hold of the dictionary with both hands, and read the rest of the page out loud, very fast, without breathing.', { shot: TWO, do: () => { sparkle(V3(1.5, 1.2, -2.2), '#ffd28a', 40, 1.4); FX.chime(900); setTimeout(() => FX.chime(1200), 200); } }],
+    [null, 'They looked at each other. Then Ada took hold of the dictionary with both hands, and read the rest of the page out loud, very fast, without breathing.', { shot: AS, do: () => { if (S.held) S.held.book.visible = false; gesture('wren', null); book('ada'); sparkle(V3(1.5, 1.2, -2.2), '#ffd28a', 40, 1.4); FX.chime(900); setTimeout(() => FX.chime(1200), 200); } }],
     ['ada', 'It gave it BACK! No. It didn’t. YOU did. You read it into me.', { shot: AS, face: ['ada', { happy: 1 }] }],
     ['wren', 'So a thing that’s stolen can be GIVEN back. If somebody else still has it.', { shot: WS }],
-    ['ada', 'That’s important. Write that down. No, give it here. I’LL write it down.', { shot: AS }],
+    ['ada', 'That’s important. Somebody ought to write that down. No, don’t get up. I’LL do it.', { shot: AS }],
   ]);
 }
 C.begin([sceneQuiet, sceneGuard, sceneDragon, sceneRead], { cue: 'hall', start: ['lib', 'open'], next: 'Comma has found a hole in the floor.' });

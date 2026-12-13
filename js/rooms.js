@@ -245,10 +245,10 @@ function kitchen() {
   box(g, 4.2, 0.88, 0.62, cm, 0.6, 0.44, -D / 2 + 0.31); box(g, 4.26, 0.05, 0.66, top, 0.6, 0.905, -D / 2 + 0.33);
   for (let k = 0; k < 6; k++) { box(g, 0.66, 0.78, 0.02, std('#e2dccc', { roughness: 0.5 }), -1.15 + k * 0.7, 0.45, -D / 2 + 0.63); }
   for (let k = 0; k < 4; k++) box(g, 0.66, 0.7, 0.34, cm, -0.65 + k * 0.7 + (k > 1 ? 0.7 : 0), 2.0, -D / 2 + 0.17);
-  const skies = { evening: skyTex('#2a2a6a', '#ff9a6a', { clouds: 3, cloud: 'rgba(255,170,140,.7)', houses: true, stars: true }), morning: skyTex('#7ab8f0', '#f4ecd8', { sun: [200, 80], clouds: 4, hills: '#8ab070', trees: '#3f7040' }), night: skyTex('#070a24', '#1a2250', { clouds: 2, cloud: 'rgba(90,100,150,.35)', stars: true, houses: true }), dawn: skyTex('#4a5aa0', '#ffc9a0', { clouds: 5, cloud: 'rgba(255,200,180,.7)', houses: true }) };
+  const skies = { winter: skyTex('#8ab0dc', '#f8ecdc', { sun: [200, 80], clouds: 4, hills: '#eef2fa', trees: '#8c98b0' }), evening: skyTex('#2a2a6a', '#ff9a6a', { clouds: 3, cloud: 'rgba(255,170,140,.7)', houses: true, stars: true }), morning: skyTex('#7ab8f0', '#f4ecd8', { sun: [200, 80], clouds: 4, hills: '#8ab070', trees: '#3f7040' }), night: skyTex('#070a24', '#1a2250', { clouds: 2, cloud: 'rgba(90,100,150,.35)', stars: true, houses: true }), dawn: skyTex('#4a5aa0', '#ffc9a0', { clouds: 5, cloud: 'rgba(255,200,180,.7)', houses: true }) };
   const pane = windowOn(g, 1.2, 0.9, skies.evening, 0.95, 1.65, -D / 2).children[0].material;
   // the light in here at four times of day, and the ceiling lamp on its switch
-  const MOOD = { morning: [0xfff0d0, 2.3, 1.15, 0xfff4e6, 0], evening: [0xff9a6a, 0.7, 0.55, 0xffe0c0, 9], night: [0x9ab4ff, 0.85, 0.3, 0x7088d0, 0], dawn: [0xffb890, 1.5, 0.8, 0xffe4d8, 5] };
+  const MOOD = { winter: [0xfff0d8, 2.1, 1.15, 0xf4f6ff, 0], morning: [0xfff0d0, 2.3, 1.15, 0xfff4e6, 0], evening: [0xff9a6a, 0.7, 0.55, 0xffe0c0, 9], night: [0x9ab4ff, 0.85, 0.3, 0x7088d0, 0], dawn: [0xffb890, 1.5, 0.8, 0xffe4d8, 5] };
   const lampOn = v => { lampL.intensity = v; bulb.material.color.set(v ? 0xffe0a0 : 0x8a8478); };
   const mood = n => { const M = MOOD[n]; sun.color.set(M[0]); sun.intensity = M[1]; sun.userData.hemi.intensity = M[2]; sun.userData.hemi.color.set(M[3]); lampOn(M[4]); pane.map = skies[n]; };
   box(g, 0.62, 0.62, 0.04, std('#2a2a2e', { roughness: 0.2, metalness: 0.4 }), 2.1, 0.45, -D / 2 + 0.64); box(g, 0.5, 0.025, 0.02, std('#c8c8c8', { metalness: 1, roughness: 0.2 }), 2.1, 0.8, -D / 2 + 0.67);

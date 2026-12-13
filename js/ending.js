@@ -17,7 +17,7 @@ const fill = new THREE.PointLight(0xffe6d0, 1.2, 7, 1.5); fill.position.set(0.6,
 async function sceneKitchen() {
   let photo;
   await card('Breakfast on Maple Street', 'About nine kinds of bread', async () => {
-    music.cue('maple'); enter('kitchen'); S.quill.visible = false; KR.mood('morning'); KR.places.visible = true; KR.jars.forEach(j => j.draw(1)); KR.door.open(0); const s = KR.seats; seatOn(wren, s.wren[0], s.wren[1], 0.58, s.wren[2], { thigh: 0.06 });
+    music.cue('maple'); enter('kitchen'); S.quill.visible = false; KR.mood('winter'); KR.places.visible = true; KR.jars.forEach(j => j.draw(1)); KR.door.open(0); const s = KR.seats; seatOn(wren, s.wren[0], s.wren[1], 0.58, s.wren[2], { thigh: 0.06 });
     for (const k of ['mom', 'dad']) { const p = await cast(k, [s[k][0], 0, s[k][1], s[k][2]]); seatOn(p, s[k][0], s[k][1], 0.49, s[k][2], { thigh: 0.08 }); }
     const st = new THREE.Group(), w = new THREE.MeshStandardMaterial({ color: '#8a5a34', roughness: 0.7 }); const top = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.05, 24), w); top.position.y = 0.545; top.castShadow = true; st.add(top); for (const [x, z] of [[-0.12, -0.12], [0.12, -0.12], [-0.12, 0.12], [0.12, 0.12]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.52, 8), w); l.position.set(x, 0.26, z); st.add(l); } add(st, 0, 0, 0.72);
     const n = await cast('nell', [0, 0, 0.72, Math.PI]); seatOn(n, 0, 0.72, 0.57, Math.PI, { thigh: 0.06 }); n.userData.camD = 1.0;

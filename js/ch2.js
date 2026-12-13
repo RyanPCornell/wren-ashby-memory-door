@@ -147,7 +147,7 @@ async function scenePillows() {
   ]);
   music.cue('mystery'); await dark(async () => { P('nell').visible = false; P('theo').visible = false; D.door.open(0); D.lamp(0.25); for (const [k, i] of [['ada', 0], ['mibs', 1], ['wren', 2], ['cordelia', 3]]) seat(P(k), D.beds[i].seat, 0.5); D.beds[4].name.set('N', 0.25); P('comma').position.set(D.beds[4].seat[0], 0.53, D.beds[4].seat[2] - 0.2); P('comma').rotation.y = D.beds[4].seat[3]; shot('beds', true); });
   await say([
-    [null, 'Later, when the lamp was low, Wren lay awake and counted again.', { shot: 'beds' }],
+    [null, 'Later, when the lamp was low, Wren sat on the edge of her bed and counted again.', { shot: 'beds' }],
     ['wren', 'Ada? Who were we just talking to?'],
     ['ada', 'Theo. He came to rescue us.'],
     ['wren', 'After that. Before that. There was somebody who threw the first pillow.', { face: ['wren', { surprised: 0.3, sad: 0.3, happy: 0 }] }],
