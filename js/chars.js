@@ -2,13 +2,14 @@
 // The base bodies are T-posed adult rigs (UE-style bone names). We give them child
 // proportions, hair and robes, pose them from code, and "bake" a seated crowd into
 // instanced meshes so a full hall of detailed students still runs smoothly on iPad.
+import { ART } from './book.js?v=1';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { stripes, INKS } from './tex.js?v=1';
 
-const DIR = 'assets/chars/', loader = new GLTFLoader(), texL = new THREE.TextureLoader(), cache = {};
+const DIR = ART + 'chars/', loader = new GLTFLoader(), texL = new THREE.TextureLoader(), cache = {};
 const load = n => cache[n] || (cache[n] = loader.loadAsync(DIR + n + '.gltf'));
 // grown-ups use a separate, unreshaped copy of the base body (the shared one gets a child's face)
 const loadAdult = n => cache['A:' + n] || (cache['A:' + n] = new GLTFLoader().loadAsync(DIR + n + '.gltf'));
@@ -17,7 +18,7 @@ let SKIN = null, CLIPS = {};
 export async function preloadChars() {
   await Promise.all(['Superhero_Female_FullBody', 'Superhero_Male_FullBody', 'Hair_Buns', 'Hair_Long', 'Hair_SimpleParted', 'Hair_Buzzed', 'Hair_BuzzedFemale'].map(load));
   for (const n of ['Superhero_Female_FullBody', 'Superhero_Male_FullBody']) kidifyHead((await load(n)).scene);
-  const ag = await new GLTFLoader().loadAsync('assets/anim/UAL1_Standard.glb');
+  const ag = await new GLTFLoader().loadAsync(ART + 'anim/UAL1_Standard.glb');
   // keep rotations (and the pelvis/root height); drop scale tracks so our child proportions survive
   ag.animations.forEach(c => { c.tracks = c.tracks.filter(tr => tr.name.endsWith('.quaternion') || /^(pelvis|root)\.position$/.test(tr.name)); CLIPS[c.name] = c; });
   SKIN = { f: { light: tex('T_Superhero_Female_Light_BaseColor.png', true), dark: tex('T_Superhero_Female_Dark_BaseColor.png', true) }, m: { light: tex('T_Superhero_Male_Ligh.png', true), dark: tex('T_Superhero_Male_Dark.png', true) } };

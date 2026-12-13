@@ -66,7 +66,7 @@ function recolor(tex, hex) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = tex.colorSpace; t.flipY = tex.flipY; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; t.channel = tex.channel;
   recolored.set(key, t); return t;
 }
-function tint(p, hex, test = /Tops|Tie|Onepiece/) {
+export function tint(p, hex, test = /Tops|Tie|Onepiece/) {
   p.userData.model.traverse(m => {
     if (!m.isMesh) return; const mats = Array.isArray(m.material) ? m.material : [m.material];
     mats.forEach(mt => { if (!test.test(mt.name) || !mt.map) return; const t = recolor(mt.map, hex); if (t) { mt.map = t; if (mt.shadeMultiplyTexture) mt.shadeMultiplyTexture = t; mt.needsUpdate = true; } });

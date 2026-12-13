@@ -1,4 +1,4 @@
-// The Prologue: The Summer of Small Forgettings.
+// The Prologue: The Summer of Stolen Words.
 // Maple Street, the last week of August. The postcards have holes in them, Dad can't finish a pun, Grandma's face is
 // fading out of her photograph, and at a quarter to three in the morning Dad's recipes fold themselves into a wolf.
 // Bee words in the dialogue are wrapped in <b class="bee"> so they show in their own colour.
@@ -23,7 +23,7 @@ document.body.classList.add('chapter');
 $('title').querySelector('.card').innerHTML = `
   <div class="series">${BOOK.series}</div>
   <h1>Wren Ashby</h1><h2>${BOOK.sub}</h2>
-  <p class="pro">Prologue: <i>The Summer of Small Forgettings</i></p>
+  <p class="pro">Prologue: <i>The Summer of Stolen Words</i></p>
   <p>It started with the word for bread. Then it was the cat’s name. And then, one morning, nobody could say who the girl in the photograph was.</p>
   <div class="btns"><button class="btn" id="start" disabled>Loading...</button><button class="btn ghost hide" id="restart">Start over</button></div>`;
 $('hud').classList.add('hide');
@@ -234,7 +234,7 @@ async function scenePhoto() {
   await paper('<h3>THINGS THAT HAVE GONE MISSING</h3><p>1. Bread (Dad) (came back)</p><p>2. Pudding’s name (Mom) (came back)</p><p>3. Whatever you call the elbow of your leg (Dad)</p><p>4. Quillmoor (everybody)</p><p>5. The end of a pun (THIS IS SERIOUS)</p><p>6. <u>Grandma</u></p>', 'Fold it up', 'note');
   await talk([
     ['wren', 'They aren’t being erased. Not like last year. The bread’s still there. Grandma’s picture is still there.', { shot: near }],
-    ['wren', 'He isn’t rubbing out the things. He’s making us forget them.', { face: ['wren', { surprised: 0.5, happy: 0 }] }],
+    ['wren', 'He isn’t rubbing out the things. He’s STEALING them.', { face: ['wren', { surprised: 0.5, happy: 0 }] }],
     [null, 'She lifted Grandma’s quill toward the photograph. The tip began to glow, and behind the frame, something went <i>tick</i>.', { shot: wall, do: () => { wa.face = null; wa.act = 'Spell_Simple_Idle_Loop'; setTimeout(() => { FX.click(); sparkle(V3(-2.95, 1.05, 0.55), '#ffe2a0', 16, 0.8); }, 1200); } }],
     [null, 'A little book had been tucked in behind the picture, where nobody who was only dusting would ever find it.', { do: () => { wa.act = null; } }],
   ]);
@@ -333,7 +333,7 @@ async function sceneBlank() {
   ]);
   shot(SIDE, false, 3); dad.userData.A.act = null; await walkTo(dad, 0.38, 0.98, 2.6); turnTo(dad, face(dad, blank.position.x, blank.position.z), 0.15); dad.userData.A.act = 'Sword_Attack'; await wait(0.45); FX.thwack(); bs.flinch = 1; await wait(0.8); dad.userData.A.act = 'Sword_Idle';
   await talk([
-    [null, 'Everyone agreed afterwards that it was an excellent hit.', { shot: SIDE }],
+    [null, 'The loaf bounced off with a soft, floury bonk. Everyone agreed afterwards that it was an excellent swing.', { shot: SIDE }],
     [null, 'It did nothing at all.'],
   ]);
   bs.jaw = 0.6; await wait(0.25); FX.crunch(); bag.userData.far.visible = false; bs.jaw = 0; bs.flinch = 0.6; await wait(0.5); dad.userData.A.act = null; await walkTo(dad, 0.85, 0.75, 1.8); await turnTo(dad, face(dad, blank.position.x, blank.position.z), 0.25);
@@ -344,7 +344,7 @@ async function sceneBlank() {
   await talk([
     ['dad', 'Wren? Why am I holding this? What do I... what is it that I do?', { shot: DAD, face: ['dad', { sad: 0.7, happy: 0 }], do: () => { dad.userData.A.act = null; } }],
     ['wren', 'You bake, Dad! You’re the one who bakes! You’re the best one in the whole town!', { shot: KID, face: ['wren', { sad: 0.5, surprised: 0.3, happy: 0 }] }],
-    [null, 'For a second he looked so lost that Wren forgot to be frightened. She was too busy being furious.', { face: ['wren', { angry: 0.7, happy: 0 }] }],
+    [null, 'For a second he looked so lost that Wren stopped being frightened. She was too busy being furious.', { face: ['wren', { angry: 0.7, happy: 0 }] }],
   ]);
   // Mom, with a cone
   mom.position.set(2.85, 0, 1.6); mom.visible = true; cone = addThing(makeCone()); cone.scale.setScalar(0.72); cone.position.set(2.5, 1.1, 1.65); cone.rotation.y = -Math.PI / 2; mom.userData.A.face = { relaxed: 0.5, happy: 0.1 };
@@ -401,17 +401,17 @@ async function sceneLetter() {
     [null, 'It was a terrible pun. Wren began to ' + B('giggle') + ' and could not stop until she got hiccups. Mom had to wipe her eyes on a napkin.', { shot: 'table', do: () => { wa.face = { happy: 1 }; mom.userData.A.face = { happy: 1 }; } }],
     ['dad', 'There was something else in the recipe book, though. On the last page. It isn’t one of mine.', { shot: 'dad', do: () => { wa.face = mom.userData.A.face = dad.userData.A.face = null; } }],
   ]);
-  await paper('<h3>For when the words run out</h3><p>Wren, my love,</p><p>If the Blanks have come, then he has changed his plan. He used to rub things out. Now he only has to make us forget.</p><p>Learn the roots. And go and find ' + bar(4) + ' ' + bar(6) + '. She knows where the door is. She was there.</p><p style="text-align:right">R.</p>', 'Look closer', 'note');
+  await paper('<h3>For when the words run out</h3><p>Wren, my love,</p><p>If the Blanks have come, then he has changed his plan. He used to cross words out, one by one. Now he sends his Blanks to steal them right out of our heads.</p><p>Learn the roots. And go and find ' + bar(4) + ' ' + bar(6) + '. She knows where the door is. She was there.</p><p style="text-align:right">R.</p>', 'Look closer', 'note');
   await talk([
     ['wren', 'Somebody’s put a black bar over it. Two words. Four letters, and then six.', { shot: 'wrenT' }],
     ['mom', 'A name.', { shot: 'mom' }],
-    ['wren', 'The girl in the photograph. She was Grandma’s best friend, and somebody made the whole world forget her.', { shot: 'wrenT', face: ['wren', { sad: 0.4, happy: 0 }] }],
+    ['wren', 'The girl in the photograph. She was Grandma’s best friend, and somebody stole the memory of her. From everyone. All at once.', { shot: 'wrenT', face: ['wren', { sad: 0.4, happy: 0 }] }],
     [null, 'Something tapped on the window.', { shot: 'window', do: () => { SND.ding(); wa.face = { surprised: 0.5, happy: 0.2 }; } }],
   ]);
   const crane = addThing(makeCrane()), w = room.spots.window; crane.position.set(w[0], w[1], w[2] + 0.1);
   crane.userData.S.path = new THREE.CatmullRomCurve3([V3(w[0], w[1], w[2] + 0.1), V3(0.6, 1.9, -1.6), V3(-0.1, 1.7, -0.5), V3(0.35, 1.5, -0.1), V3(-0.35, 1.3, -0.5), V3(-0.62, 0.95, -0.25), V3(-0.62, 0.81, -0.3)]); crane.userData.S.dur = 5; crane.userData.S.t = 0; SND.whoosh();
   shot([[0.3, 1.5, 1.2], [-0.1, 1.3, -1.0]], false, 1.0);
-  await wait(1.4); await talk([[null, 'It was a paper crane from Quillmoor. It flew around the lamp twice and tried to land on Pudding, as though it had forgotten what it came for.']]);
+  await wait(1.4); await talk([[null, 'It was a paper crane from Quillmoor. It flew around the lamp twice and tried to land on Pudding, as though somebody had stolen its address.']]);
   shot([[-0.3, 1.25, 0.6], [-0.62, 0.85, -0.3]], false, 1.5); await wait(0.8); crane.visible = false;
   await paper('<h3>' + hole + ' Academy of the Spelled Arts</h3><p>Dear Miss ' + hole + ',</p><p>We are delighted to ' + hole + ' you back for your second year. The ' + hole + ' will leave the old town ' + hole + ' at midnight tonight.</p><p>Please bring warm socks, a good ' + hole + ', and all of your ' + hole + '.</p><div class="sig">Seraphine Vale<small>Archmistress, I believe</small></div><p style="margin-top:14px"><i>P.S. Wren: come quickly. I went to the door of my own study this morning, and I could not think what it was called. Bring bread.</i></p>', 'Fold the letter', 'letterish', -1);
   wa.face = { surprised: 0.4, happy: 0 };
@@ -437,11 +437,10 @@ async function sceneLetter() {
 // ================================================================ end of the Prologue
 function endCard() {
   let n = 0; try { n = Object.keys(JSON.parse(localStorage.getItem('wren2-spelled') || '{}')).length; } catch (e) {}
-  $('end').querySelector('div').innerHTML = `<div class="kick">END OF THE PROLOGUE</div><h2>Next: The Train That Forgot Its Stop</h2>
-    <p>The Lantern Line leaves at midnight. Nobody can remember where it goes. You have spelled <b>${n}</b> of this book’s 400 bee words so far. Chapter 1 is still being written!</p>
-    <div class="btns"><a class="btn" href="./">Back to the cover</a><button class="btn ghost" id="again">Play the Prologue again</button></div>`;
+  $('end').querySelector('div').innerHTML = `<div class="kick">END OF THE PROLOGUE</div><h2>Next: The Stolen Stop</h2>
+    <p>The Lantern Line leaves at midnight. Somebody has stolen the name of the place it goes. You have spelled <b>${n}</b> of this book’s 400 bee words so far.</p>
+    <div class="btns"><a class="btn" href="#ch1">Begin Chapter 1</a><button class="btn ghost" id="again">Play the Prologue again</button></div>`;
   $('end').classList.add('show'); music.cue('theme');
-  $('end').querySelector('a').onclick = e => { e.preventDefault(); window.__menu.go(''); };
   $('again').onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 }
 

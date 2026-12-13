@@ -2,3 +2,5 @@ shared
 .DS_Store
 models/
 _test.html
+_lab.html
+js/_lab.js

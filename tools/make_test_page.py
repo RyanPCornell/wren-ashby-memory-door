@@ -27,4 +27,6 @@ setInterval(() => {
 h = open('index.html').read()
 h = h.replace('<script type="importmap">', ROBOT + '<script type="importmap">', 1)
 h = re.sub(r'main\.js\?v=\d+', 'main.js?v=t' + str(int(__import__('time').time())), h)
+# always fetch fresh copies of every module first, so a test never runs yesterday's code
+h = re.sub(r'<script type="module" src="(js/main\.js[^"]*)"></script>', lambda m: '<script type="module">await Promise.all(' + repr(sorted(f for f in os.listdir('js') if f.endswith('.js'))) + '.map(f => fetch("js/" + f + "?v=1", { cache: "reload" }).then(r => r.text()))); await import("./' + m.group(1) + '");</script>', h)
 open('_test.html', 'w').write(h); print('ok')

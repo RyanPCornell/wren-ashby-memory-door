@@ -28,6 +28,7 @@ const box = document.createElement('div'); box.id = 'graft'; box.innerHTML = '<d
 
 const kind = t => t.endsWith('-') ? '' : t.startsWith('-') ? 'suf' : 'root';
 export function graft({ job, parts, answer, makes, why, tries = {}, done = 'It grows!' }) {
+  window.__graftAnswer = answer;
   return new Promise(res => {
     const sheet = box.firstChild, put = answer.map(() => null); let busy = false, misses = 0;
     sheet.innerHTML = `<div class="kick">GRAFTING</div><div class="job">${job}</div><div class="bed">${answer.map((_, i) => `<div class="hole" data-hole="${i}"></div>`).join('')}</div>
