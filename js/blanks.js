@@ -125,19 +125,19 @@ export function makeCone() {
 // -------------------------------------------------------------------- Grandma, aged nine, and the space beside her
 // The girl in the picture is a sepia portrait of Wren (everyone always says they look alike). fade 0..1 wipes her face
 // away; gap 0..1 sharpens the edges of the space next to her; wave (seconds, or -1 for still) moves the arm of the space.
-export function makePhoto(E, wren) {
+export function makePhoto(E, wren, friend = null) { // friend: the girl who was stolen out of it. set({ pal: 0..1 }) puts her back
   const W = 640, H = 480, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
   // 1. a studio portrait, rendered once into a picture
-  const girl = document.createElement('canvas'); girl.width = girl.height = 480;
-  {
-    const home = wren.parent, p0 = wren.position.clone(), r0 = wren.rotation.y, sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 0.1, 20), rt = new THREE.WebGLRenderTarget(480, 480, { samples: 4 });
-    sc.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(1.5, 2.5, 3); sc.add(d); sc.add(wren); wren.position.set(0, 0, 0); wren.rotation.y = 0.12; wren.setTime('Idle_Loop', 0.5); if (wren.userData.vrm.lookAt) wren.userData.vrm.lookAt.target = cam;
-    cam.position.set(0, 0.98, 2.25); cam.lookAt(0, 0.86, 0); cam.updateMatrixWorld(); wren.tick(0.016, 0); const R = E.renderer, old = R.getRenderTarget(), ca = R.getClearAlpha(); R.setClearAlpha(0); R.setRenderTarget(rt); R.clear(); R.render(sc, cam);
+  const portrait = (who, ry) => { const girl = document.createElement('canvas'); girl.width = girl.height = 480;
+    const home = who.parent, p0 = who.position.clone(), r0 = who.rotation.y, sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(26, 1, 0.1, 20), rt = new THREE.WebGLRenderTarget(480, 480, { samples: 4 });
+    sc.add(new THREE.HemisphereLight(0xffffff, 0x888888, 1.6)); const d = new THREE.DirectionalLight(0xffffff, 2.2); d.position.set(1.5, 2.5, 3); sc.add(d); sc.add(who); who.position.set(0, 0, 0); who.rotation.y = ry; who.setTime('Idle_Loop', 0.5); if (who.userData.vrm.lookAt) who.userData.vrm.lookAt.target = cam;
+    cam.position.set(0, 0.98, 2.25); cam.lookAt(0, 0.86, 0); cam.updateMatrixWorld(); who.tick(0.016, 0); const R = E.renderer, old = R.getRenderTarget(), ca = R.getClearAlpha(); R.setClearAlpha(0); R.setRenderTarget(rt); R.clear(); R.render(sc, cam);
     const px = new Uint8Array(480 * 480 * 4); R.readRenderTargetPixels(rt, 0, 0, 480, 480, px); R.setRenderTarget(old); R.setClearAlpha(ca); rt.dispose();
     const gx = girl.getContext('2d'), im = gx.createImageData(480, 480);
     for (let y = 0; y < 480; y++) for (let q = 0; q < 480; q++) { const i = ((479 - y) * 480 + q) * 4, o = (y * 480 + q) * 4, l = Math.pow((px[i] * 0.35 + px[i + 1] * 0.5 + px[i + 2] * 0.15) / 255, 0.62) * 255; im.data[o] = Math.min(255, l * 1.06 + 12); im.data[o + 1] = Math.min(255, l * 0.9 + 8); im.data[o + 2] = l * 0.68; im.data[o + 3] = px[i + 3]; }
-    gx.putImageData(im, 0, 0); if (home) home.add(wren); wren.position.copy(p0); wren.rotation.y = r0; if (wren.userData.vrm.lookAt) wren.userData.vrm.lookAt.target = E.camera;
-  }
+    gx.putImageData(im, 0, 0); if (home) home.add(who); who.position.copy(p0); who.rotation.y = r0; if (who.userData.vrm.lookAt) who.userData.vrm.lookAt.target = E.camera;
+    return girl; };
+  const girl = portrait(wren, 0.12), pal = friend ? portrait(friend, -0.2) : null;
   // 2. the old print itself: a lake, a castle, two friends on a jetty
   const back = document.createElement('canvas'); back.width = W; back.height = H; { const b = back.getContext('2d'), g = b.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#d8c49a'); g.addColorStop(0.55, '#e8d8b0'); g.addColorStop(1, '#9a7c50'); b.fillStyle = g; b.fillRect(0, 0, W, H);
     b.fillStyle = 'rgba(120,92,58,.55)'; b.beginPath(); b.moveTo(0, 260); for (let q = 0; q <= W; q += 20) b.lineTo(q, 190 + Math.sin(q * 0.013) * 40 + Math.sin(q * 0.05) * 12); b.lineTo(W, 270); b.lineTo(0, 270); b.fill();
@@ -146,7 +146,7 @@ export function makePhoto(E, wren) {
     b.fillStyle = 'rgba(160,132,90,.6)'; b.fillRect(0, 264, W, 120); b.fillStyle = 'rgba(245,232,200,.35)'; for (let k = 0; k < 40; k++) b.fillRect((k * 97) % W, 270 + (k * 31) % 108, 40 + (k % 5) * 14, 2);
     b.fillStyle = '#6e5434'; b.fillRect(0, 384, W, 96); b.strokeStyle = 'rgba(40,26,12,.5)'; b.lineWidth = 3; for (let k = 0; k < 9; k++) { b.beginPath(); b.moveTo(k * 80, 384); b.lineTo(k * 80 - 30, 480); b.stroke(); } }
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const P = { fade: 0, gap: 0, wave: -1 };
+  const P = { fade: 0, gap: 0, wave: -1, pal: 0 };
   function gapShape(ctx, t) { // a girl with two long plaits and a pinafore, made of nothing but paper
     const gx = 410, hy = 212; ctx.beginPath(); ctx.ellipse(gx, hy, 36, 42, 0, 0, 7); ctx.fill(); ctx.fillRect(gx - 9, hy + 34, 18, 24);
     ctx.beginPath(); ctx.moveTo(gx - 36, hy + 58); ctx.quadraticCurveTo(gx, hy + 48, gx + 36, hy + 58); ctx.lineTo(gx + 32, hy + 132); ctx.lineTo(gx + 64, hy + 236); ctx.quadraticCurveTo(gx, hy + 250, gx - 64, hy + 236); ctx.lineTo(gx - 32, hy + 132); ctx.closePath(); ctx.fill();
@@ -158,6 +158,7 @@ export function makePhoto(E, wren) {
   function draw() {
     x.globalAlpha = 1; x.drawImage(back, 0, 0);
     sx.clearRect(0, 0, W, H); sx.fillStyle = '#f4ead0'; gapShape(sx, P.wave); x.globalAlpha = 0.04 + P.gap * 0.9; x.drawImage(soft, 0, 0); if (P.gap < 0.6) { x.globalAlpha = (1 - P.gap) * 0.07; for (const [a, b] of [[-5, 0], [5, 0], [0, -5], [0, 5]]) x.drawImage(soft, a, b); } x.globalAlpha = 1;
+    if (pal && P.pal > 0) { x.globalAlpha = P.pal; x.drawImage(pal, 212, 84, 396, 396); x.globalAlpha = 1; }
     x.drawImage(girl, 48, 84, 396, 396);
     if (P.fade > 0) { const fx = 246, fy = 182, r = 74, g = x.createRadialGradient(fx, fy, r * 0.35, fx, fy, r); g.addColorStop(0, `rgba(240,228,196,${P.fade})`); g.addColorStop(0.65, `rgba(238,225,192,${P.fade * 0.9})`); g.addColorStop(1, 'rgba(238,225,192,0)'); x.fillStyle = g; x.beginPath(); x.ellipse(fx, fy, r, r * 1.1, 0, 0, 7); x.fill(); }
     const v = x.createRadialGradient(W / 2, H / 2, 160, W / 2, H / 2, 420); v.addColorStop(0, 'rgba(60,36,12,0)'); v.addColorStop(1, 'rgba(60,36,12,.55)'); x.fillStyle = v; x.fillRect(0, 0, W, H); x.strokeStyle = '#f2e6c8'; x.lineWidth = 22; x.strokeRect(8, 8, W - 16, H - 16); tex.needsUpdate = true;

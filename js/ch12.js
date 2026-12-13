@@ -3,7 +3,7 @@
 import { openChapter, B } from './chapter.js?v=1';
 import { hollow } from './rooms2.js?v=1';
 import { stealWord } from './blanks.js?v=1';
-import { barMesh, makeRedactor } from './folk.js?v=1';
+import { barMesh, makeRedactor, label } from './folk.js?v=1';
 import * as TX from './tex.js?v=1';
 
 const C = await openChapter({ id: 'ch12', loading: 'Counting the rings...', blurb: 'Every tree keeps a record of every year. This one keeps everything else as well.', rooms: () => ({ tree: hollow() }) });
@@ -95,11 +95,12 @@ async function sceneName() {
     ['wren', 'Everybody! All together! Every word you’ve GOT!', { shot: US, face: ['wren', { angry: 0.5, happy: 0.1 }] }],
   ]);
   wa.face = null; await castSpell(6, 'Hold the light!', { shot: RD, onCorrect: n => { K.heart.light(0.5 + n * 0.1); red.userData.S.flare = 1; FX.crunch(); tween(0.5, k => { red.position.z = 5.0 + Math.sin(k * Math.PI) * 0.35; }); }, onCast: (n, T, ok) => { if (ok) { K.heart.light(1.2); red.userData.S.reach = 0.2; } }, weak: m => `${m} words! The amber flickers like a candle in a window. Don’t let it out! Try for <b>6</b> in a row!` });
-  const pale = new THREE.PointLight(0xffffff, 0, 1.6, 1); pale.position.set(0.7, 1.1, 2.7); add(pale, 0.7, 1.1, 2.7); K.heart.light(0.9); music.cue('unspeller');
+  const pale = new THREE.PointLight(0xffffff, 0, 0.75, 1); pale.position.set(0.7, 1.1, 2.7); add(pale, 0.7, 1.1, 2.7); K.heart.light(0.9); music.cue('unspeller');
+  const scrap = new THREE.Group(); { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.2), new THREE.MeshBasicMaterial({ map: label('..RKIN', { bg: '#fbf4e2', size: 60 }), side: THREE.DoubleSide })); scrap.add(m); scrap.userData = { S: {} }; scrap.tick = (dt, t) => { m.position.y = Math.sin(t * 2) * 0.02; m.rotation.z = Math.sin(t * 1.3) * 0.05; }; }
   const NL = () => on('nell', { d: 1.1 });
   await say([
     [null, 'The light held. The Redactor pulled back its hand. It looked at the amber, and it looked at Wren. And then, quite slowly, it turned its long black head, and it looked at Nell.', { shot: RD, do: () => { red.userData.S.reach = 1; turnTo(red, Math.PI - 0.15, 1); } }],
-    [null, 'It opened its other hand. Lying in the middle of it was a piece of a word.', { shot: RD }],
+    [null, 'It opened its other hand. Lying in the middle of it was a piece of a word.', { shot: [[0.5, 1.75, 2.9], [-0.35, 1.5, 4.6]], do: () => { add(scrap, -0.5, 1.5, 4.35, Math.PI); FX.chime(392); } }],
     ['nell', 'Wren? I’ve gone cold. It’s got the rest of me. It’s had it in its hand the whole time.', { shot: NL, face: ['nell', { surprised: 0.6, sad: 0.7, happy: 0 }], do: () => { tween(3, k => { pale.intensity = k * 2.4; }); } }],
     [null, 'She was going pale at the edges, like a photograph that has been left in the sun.', { shot: NL }],
     ['theo', 'I’m looking at her! I’m LOOKING! It isn’t working!', { face: ['theo', { sad: 0.8, surprised: 0.5, happy: 0 }] }],
@@ -109,7 +110,7 @@ async function sceneName() {
     ['wren', 'A little one. A little... Oh, NELL!', { shot: () => on('wren', { d: 1.0 }), face: ['wren', { happy: 0.8, surprised: 0.5 }] }],
   ]);
   wa.face = null; await ask('larkin', 'Spell Nell’s last name', tries => tries < 2 ? 'It starts with the bird that sings at sunrise: l, a, r, and one more letter. Then add the piece that means “little one.”' : 'Lark + kin. It’s spelled <b>Larkin</b>: l-a-r-k-i-n.', [[1.35, 1.35, 3.5], [0.7, 0.95, 2.2]]);
-  music.cue('battle'); FX.bong(2); sparkle(V3(0.7, 1.0, 2.4), '#ffe2a0', 60, 2); pale.intensity = 0;
+  scrap.visible = false; music.cue('battle'); FX.bong(2); sparkle(V3(0.7, 1.0, 2.4), '#ffe2a0', 60, 2); pale.intensity = 0;
   await say([
     ['wren', 'LARKIN! She’s NELL LARKIN! The little LARK! She was Rosalind Ashby’s best friend, and she sealed the Silent Door, and she was THERE!', { shot: US, face: ['wren', { angry: 0.2, happy: 0.9 }] }],
     [null, 'The Redactor shuddered, all the way down. One of its bars split, straight across. There was white writing on the inside.', { shot: RD, do: () => { red.userData.S.flare = 1; FX.crunch(); FX.bang(); } }],
@@ -135,8 +136,8 @@ async function sceneNell() {
     ['nell', 'I had a brother. He was called Wilf. He had ears like a taxi with the doors open. I can remember his EARS.', { shot: () => on('nell', { d: 1.0 }), face: ['nell', { happy: 0.8, sad: 0.6 }] }],
     ['door', 'There’s something else here with your name on it, Nell Larkin. It has been here for a long time. Somebody came in one day, and gave it to me. She couldn’t say who it was for. That made her very cross.', { shot: 'heart' }],
   ]);
-  const gm = await cast('grandma', [0.0, 0, 1.15, 0]); gm.userData.model.traverse(m => { if (m.isMesh) m.castShadow = false; }); silver(gm, 0.02); await tween(1.8, k => silver(gm, k)); FX.chime(880);
-  const GM = [[0.35, 1.4, 2.35], [0, 1.36, 1.15]];
+  K.heart.light(0.3); const gm = await cast('grandma', [0.0, 0, 1.5, 0]); gm.userData.model.traverse(m => { if (m.isMesh) m.castShadow = false; }); silver(gm, 0.02); await tween(1.8, k => silver(gm, k)); FX.chime(880);
+  const GM = [[0.35, 1.42, 2.75], [0, 1.36, 1.5]];
   await say([
     [null, 'A little of the light came down out of the amber. It was pale silver. And it was somebody that two of the people in that room had loved.', { shot: [[1.8, 1.6, 3.6], [0, 1.1, 1.6]] }],
     ['grandma', 'Hello. I don’t know who you are. Isn’t that silly? But I know that you’re THERE.', { shot: GM }],
@@ -144,7 +145,7 @@ async function sceneNell() {
     ['nell', 'Rosie.', { shot: () => on('nell', { d: 1.0 }), face: ['nell', { sad: 0.9, happy: 0.3 }] }],
     ['grandma', 'They tell me that I sealed that door all by myself. Well, I know what I’m like, and I could never have done it by myself. So it was you. Whoever you are. I can’t remember it. But I can RESPECT it. I’m looking back as hard as I can.', { shot: GM }],
     ['grandma', 'If somebody has found you, then I expect that it was somebody stubborn. I do hope she’s one of mine. Have some tea. Use the good cups. And don’t you dare stay nine for my sake. It’s LOVELY, being old. You can hit people with a stick.', { shot: GM, face: ['grandma', { happy: 0.9 }] }],
-    [null, 'She put her head on one side, as though she were listening for something. Then she smiled, and she went back up into the light.', { shot: [[1.8, 1.6, 3.6], [0, 1.1, 1.6]], do: () => tween(2.6, k => { silver(gm, 1 - k); gm.position.y = k * 0.5; if (k >= 1) gm.visible = false; }) }],
+    [null, 'She put her head on one side, as though she were listening for something. Then she smiled, and she went back up into the light.', { shot: [[1.8, 1.6, 3.6], [0, 1.1, 1.6]], do: () => tween(2.6, k => { silver(gm, 1 - k); gm.position.y = k * 0.5; if (k >= 1) { gm.visible = false; K.heart.light(1); } }) }],
     [null, 'Nobody could say anything for a bit. Wren and Nell held on to each other, and cried, and then they caught each other’s eye. And of course that did it.', { shot: two, do: () => { turnTo(wren, Math.PI / 2, 0.6); turnTo(P('nell'), -Math.PI / 2, 0.6); gesture('wren', 'hug', 4); gesture('nell', 'hug', 4); tween(0.8, k => { wren.position.x = -0.5 + k * 0.28; P('nell').position.x = 0.45 - k * 0.22; }); } }],
     ['door', 'A First Word needs a Keeper. I had thought of asking the Ashby girl, but she’s already got one, and it’s rude to be greedy. I should like to ask somebody who knows exactly what it costs to be lost.', { shot: 'heart' }],
     ['nell', 'ME?', { shot: () => { P('nell').rotation.y = Math.PI; return on('nell', { d: 1.0 }); }, face: ['nell', { surprised: 1, happy: 0.4 }] }],
@@ -157,5 +158,5 @@ async function sceneNell() {
     ['wren', 'Come on. It’s breakfast time. My dad’s out there, and he’s going to want to give you about nine kinds of bread.', { shot: two, face: ['wren', { happy: 1 }], do: () => turnTo(wren, Math.PI - 0.6, 0.5) }],
   ]);
 }
-function silver(p, k) { p.userData.model.traverse(m => { if (!m.isMesh) return; const ms = [].concat(m.material); const n = ms[0].name, L = /Tops|Onepiece|Accessory/.test(n) ? 2 : /Bottoms|Shoes/.test(n) ? 3 : /Hair/i.test(n) ? 4 : /Body|Face_00_SKIN/.test(n) ? 5 : /EyeWhite/.test(n) ? 6 : /Iris/.test(n) ? 7 : /Highlight/.test(n) ? 8 : 9; m.renderOrder = L; ms.forEach(mt => { if (mt.isOutline) { mt.visible = false; return; } if (!mt.userData.sv) { mt.userData.sv = true; mt.transparent = true; mt.depthWrite = L <= 5; if (mt.color) mt.color.multiply(new THREE.Color('#cfdcff')); if (mt.emissive) mt.emissive.set('#3a4e78'); mt.needsUpdate = true; } mt.opacity = 0.8 * k; if (mt.uniforms?.opacity) mt.uniforms.opacity.value = 0.8 * k; }); }); }
+function silver(p, k) { p.userData.model.traverse(m => { if (!m.isMesh) return; const ms = [].concat(m.material); const n = ms[0].name, L = /Tops|Onepiece|Accessory/.test(n) ? 2 : /Bottoms|Shoes/.test(n) ? 3 : /Hair/i.test(n) ? 4 : /Body|Face_00_SKIN/.test(n) ? 5 : /EyeWhite/.test(n) ? 6 : /Iris/.test(n) ? 7 : /Highlight/.test(n) ? 8 : 9; m.renderOrder = L; ms.forEach(mt => { if (mt.isOutline) { mt.visible = false; return; } if (!mt.userData.sv) { mt.userData.sv = true; mt.transparent = true; mt.depthWrite = L <= 5; if (mt.color) mt.color.multiply(new THREE.Color('#8ea2d0')); if (mt.shadeColorFactor) mt.shadeColorFactor.multiply(new THREE.Color('#7088c0')); if (mt.emissive) mt.emissive.set('#16203a'); mt.needsUpdate = true; } mt.opacity = 0.8 * k; if (mt.uniforms?.opacity) mt.uniforms.opacity.value = 0.8 * k; }); }); }
 C.begin([sceneRings, scenePrice, sceneName, sceneNell], { cue: 'memory', start: ['tree', 'open'], next: 'Founders’ Day, and the good cups.' });
