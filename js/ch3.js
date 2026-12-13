@@ -128,7 +128,7 @@ async function sceneNight() {
   await dark(async () => { music.cue('memory'); enter('street'); wren.visible = false; S.quill.visible = false; ['ada', 'theo', 'mibs', 'nell', 'comma', 'radish'].forEach(k => { if (P(k)) P(k).visible = false; }); R.street.maple.userData.open(0); R.street.maple.userData.light(0.2); shot([[0.9, 1.2, 6.0], [3.4, 1.9, -1.9]], true); });
   shot([[2.6, 1.5, 2.2], [3.4, 1.6, -1.9]], false, 4); tween(3, k => R.street.maple.userData.light(0.2 + k * 0.8));
   await say([
-    [null, 'There was a street. There was a bakery, with the blinds down. And there was an old, old maple tree. In the trunk of it, shut tight, was a little round-topped door, with light behind it.', { shot: [[2.6, 1.5, 2.2], [3.4, 1.6, -1.9]], cut: false }],
+    [null, 'There was a street. There was a bakery, with a striped awning. And there was an old, old maple tree. In the trunk of it, shut tight, was a little round-topped door, with light behind it.', { shot: [[2.6, 1.5, 2.2], [3.4, 1.6, -1.9]], cut: false }],
     ['wren', 'That’s MY street. That’s the maple by the LIBRARY! It hasn’t GOT a door!', { keep: true }],
   ]);
   await dark(async () => { music.cue('mystery'); enter('cellar'); K.veins(0.35); S.quill.visible = true; wren.visible = true; stand(wren, [0.05, 0, -1.15, 0]); for (const [k, at] of [['ada', [-0.65, 0, -0.85, 0.6]], ['nell', [0.8, 0, -0.7, -0.6]], ['theo', [-0.45, 0, 0.0, Math.PI]], ['mibs', [0.5, 0, 0.0, Math.PI]], ['comma', [0.1, 0, -0.55, Math.PI]]]) { const p = P(k); p.visible = true; p.position.set(at[0], 0, at[2]); p.rotation.y = at[3]; } shot([[1.4, 1.5, 0.9], [0, 0.9, -1.0]], true); });
