@@ -178,4 +178,5 @@ function common() {
   };
 }
 
+export { pitch, common };
 export function buildRooms5() { return { pitch: pitch(), common: common() }; }

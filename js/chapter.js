@@ -10,6 +10,7 @@ import { seatOn } from './seat.js?v=1';
 import { makeStory, V3, wait } from './story.js?v=1';
 import { makeInkpup, makeToad } from './creatures.js?v=1';
 import { makeCat } from './props.js?v=1';
+import { holdBook } from './trainprops.js?v=1';
 import { stealWord } from './blanks.js?v=1';
 import { graft } from './roots.js?v=1';
 import { music } from './music.js?v=1';
@@ -92,11 +93,11 @@ export async function openChapter(o) {
   const gesture = (id, g, secs = 2.2) => { const p = P(id); if (!p) return; p.userData.A.gesture = g; setTimeout(() => { if (p.userData.A.gesture === g) p.userData.A.gesture = null; }, secs * 1000); };
   const act = (id, a, secs) => { const p = P(id); if (!p) return; p.userData.A.act = a; if (secs) setTimeout(() => { if (p.userData.A.act === a) p.userData.A.act = null; }, secs * 1000); };
   const hop = async (id, h = 0.25, d = 0.45) => { const p = P(id), y = p.position.y; await tween(d, (k, r) => { p.position.y = y + Math.sin(r * Math.PI) * h; }); p.position.y = y; };
-  const go = (id, x, z, sp = 1.1, ry) => { const p = P(id); const s = p.userData.S; if (s && 'mode' in s) s.mode = 'walk'; return walkTo(p, x, z, sp).then(() => { if (s && 'mode' in s) s.mode = 'idle'; if (ry != null) return turnTo(p, ry, 0.4); }); };
+  const go = (id, x, z, sp = 1.1, ry) => { const p = P(id); const s = p.userData.S, dest = { x, z, ry: ry ?? Math.atan2(x - p.position.x, z - p.position.z) }; p.userData.dest = dest; if (s && 'mode' in s) s.mode = 'walk'; return walkTo(p, x, z, sp).then(() => { if (p.userData.dest === dest) p.userData.dest = null; if (s && 'mode' in s) s.mode = 'idle'; if (ry != null) return turnTo(p, ry, 0.4); }); };
 
   // ---------------------------------------------------------------- a camera that finds the speaker
   function on(id, q0 = {}) { const { d, side, up } = { ...(P(id) && P(id).userData.on || {}), ...q0 };
-    const p = typeof id === 'string' ? P(id) : id; if (!p) return null; p.updateWorldMatrix(true, true); const h = head(p), q = new THREE.Quaternion(); p.getWorldQuaternion(q); const f = V3(0, 0, 1).applyQuaternion(q); f.y = 0; f.normalize(); const r = V3(f.z, 0, -f.x);
+    const p = typeof id === 'string' ? P(id) : id; if (!p) return null; p.updateWorldMatrix(true, true); const h = head(p), q = new THREE.Quaternion(); p.getWorldQuaternion(q); const f = V3(0, 0, 1).applyQuaternion(q); const go3 = p.userData.dest; if (go3) { h.x = go3.x; h.z = go3.z; f.set(Math.sin(go3.ry), 0, Math.cos(go3.ry)); } f.y = 0; f.normalize(); const r = V3(f.z, 0, -f.x);
     const tall = p.userData.vrm ? (h.y - p.getWorldPosition(new THREE.Vector3()).y) : 0.3, D = d ?? p.userData.camD ?? (p.userData.vrm ? (tall > 1.25 ? 1.35 : 1.15) : 1.0), lookY = p.userData.vrm ? h.y - 0.02 : h.y; const bn = S.room.box;
     const others = Object.values(CAST).map(c => c.p).filter(x => x && x !== p && x.visible && x.userData.vrm && x.parent).map(x => x.getWorldPosition(new THREE.Vector3()));
     let best = null, bs = 1e9; const cands = side != null ? [side] : [0.32, -0.32, 0.62, -0.62, 0.95, -0.95, 1.4, -1.4];
@@ -176,7 +177,8 @@ export async function openChapter(o) {
   }
   // a strong spell fills the screen with light for a moment: let it clear before anyone speaks
   const castSpell = async (...a) => { const n = await S.castSpell(...a); await wait(2.6); return n; };
-  const C = { ...S, castSpell, get room() { return S.room; }, E, R, S, THREE, V3, wait, wa, B, FX, tone, hiss, music, graft, cast, castAll, toadOn, seat, stand, comma, pudding, toward, look, P, face, gesture, act, hop, go, on, group, say, line, puff, sparkle, steal, giveBack, add, paper, choose, dark, explore, save, begin, head, extra0,
+  const book = id => { const b = holdBook(P(id)); S.tickers.add(b.tick); S.people.push({ parent: null, dispose() { S.tickers.delete(b.tick); b.book.removeFromParent(); } }); return b; };
+  const C = { ...S, book, castSpell, get room() { return S.room; }, E, R, S, THREE, V3, wait, wa, B, FX, tone, hiss, music, graft, cast, castAll, toadOn, seat, stand, comma, pudding, toward, look, P, face, gesture, act, hop, go, on, group, say, line, puff, sparkle, steal, giveBack, add, paper, choose, dark, explore, save, begin, head, extra0,
     hole: '<span class="void" role="img" aria-label="blank space"></span>', bar: n => `<span class="bar" style="width:${n * 0.62}em" role="img" aria-label="covered by a black bar"></span>` };
   return C;
 }

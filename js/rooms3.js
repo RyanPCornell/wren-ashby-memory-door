@@ -134,10 +134,11 @@ function spellcraft() {
   // the chalkboard: words appear on it as they are spelled
   const bc = document.createElement('canvas'); bc.width = 1024; bc.height = 400; const bx = bc.getContext('2d'), btex = new THREE.CanvasTexture(bc); btex.colorSpace = THREE.SRGBColorSpace; btex.anisotropy = 8;
   const words = [];
+  let head1 = 'Spellcraft · Lesson One', head2 = '4 words in a row = a spell.  More words = more spell!';
   function drawBoard() {
     bx.fillStyle = '#1e3a2c'; bx.fillRect(0, 0, 1024, 400); const r2 = TX.rng(9); for (let k = 0; k < 40; k++) { bx.fillStyle = `rgba(255,255,255,${0.02 + r2() * 0.04})`; bx.beginPath(); bx.ellipse(r2() * 1024, r2() * 400, 40 + r2() * 80, 10 + r2() * 20, r2(), 0, 7); bx.fill(); }
-    bx.fillStyle = 'rgba(250,250,240,0.92)'; bx.textAlign = 'left'; bx.font = 'italic 700 44px Georgia'; bx.fillText('Spellcraft · Lesson One', 40, 66);
-    bx.font = '30px Georgia'; bx.fillText('4 words in a row = a spell.  More words = more spell!', 40, 112);
+    bx.fillStyle = 'rgba(250,250,240,0.92)'; bx.textAlign = 'left'; bx.font = 'italic 700 44px Georgia'; bx.fillText(head1, 40, 66);
+    bx.font = '30px Georgia'; bx.fillText(head2, 40, 112);
     bx.strokeStyle = 'rgba(250,250,240,0.5)'; bx.lineWidth = 2; bx.beginPath(); bx.moveTo(40, 132); bx.lineTo(980, 132); bx.stroke();
     bx.font = '700 38px Georgia'; words.forEach((w, i) => bx.fillText(w, 60 + (i % 3) * 320, 192 + Math.floor(i / 3) * 62));
     btex.needsUpdate = true;
@@ -172,7 +173,7 @@ function spellcraft() {
   sign(g, 1.0, 1.0, chart, -3.6, 2.6, -D / 2 + 0.05); sign(g, 1.0, 1.0, chart, 3.7, 2.6, -D / 2 + 0.05);
   const seat = (x, z) => [x, 0.5 - 0.145, z + 0.55, Math.PI];
   return {
-    g, H, tea, board: { add(w) { words.push(w); drawBoard(); }, clear() { words.length = 0; drawBoard(); } },
+    g, H, tea, board: { title(a, b) { head1 = a; head2 = b || ''; drawBoard(); }, add(w) { words.push(w); drawBoard(); }, clear() { words.length = 0; drawBoard(); } },
     tick: (dt, t) => candles.forEach(c => { c.position.y += Math.sin(t * 0.8 + c.userData.p) * 0.0015; }),
     spots: { theo: seat(-2.32, -0.9), mibs: seat(-1.48, -0.9), wren: seat(1.48, -0.9), ada: seat(2.32, -0.9), 'stu-a': seat(-2.32, 0.9), 'stu-b': seat(-1.48, 0.9), cordelia: seat(1.48, 0.9), 'stu-d': seat(2.32, 0.9), quibble: [0.5, 0, -3.5, 0.15], teaTo: [0.5, 1.98, -3.5] },
     shots: { open: [[3.6, 2.5, 4.4], [-0.4, 1.1, -3]], quibble: [[0.05, 1.66, -1.4], [0.5, 1.6, -3.5]], wren: [[1.25, 1.1, -1.55], [1.48, 0.95, -0.35]], theo: [[-2.75, 1.2, -1.6], [-2.3, 0.98, -0.35]],
@@ -378,4 +379,4 @@ function stairhall() {
 }
 
 export function buildRooms3() { return { spellcraft: spellcraft(), greenhouse: greenhouse(), grounds: grounds(), stairhall: stairhall() }; }
-export { daySky, stairhall };
+export { daySky, stairhall, spellcraft };

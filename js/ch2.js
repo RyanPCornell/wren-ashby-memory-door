@@ -152,8 +152,8 @@ async function scenePillows() {
     ['ada', 'Theo. He came to rescue us.'],
     ['wren', 'After that. Before that. There was somebody who threw the first pillow.', { face: ['wren', { surprised: 0.3, sad: 0.3, happy: 0 }] }],
     [null, 'Ada thought about it for a long time, which was not like her. “No,” she said at last. “I don’t think so. Good night, Wren.”', { on: 'ada', side: 0.5 }],
-    [null, 'Comma was still on the fifth bed. And on the plate above her, very faint, as though somebody were trying to write from the other side, there was one letter.', { shot: [[1.5, 1.25, -0.4], [3.0, 0.9, -2.1]] }],
-    [null, 'It was an N.', { shot: [[2.1, 1.15, -1.0], [3.1, 1.0, -2.2]] }],
+    [null, 'Comma was still on the fifth bed. And on the plate above her, very faint, as though somebody were trying to write from the other side, there was one letter.', { shot: [[1.2, 1.35, -0.2], [3.3, 0.8, -1.2]] }],
+    [null, 'It was an N.', { shot: [[2.3, 1.2, -0.8], [3.8, 0.98, -1.31]] }],
   ]);
 }
 C.begin([sceneFeast, sceneBeds, scenePillows], { cue: 'hall', start: ['hall', 'wide'], next: 'Down past the kitchens, under the turnips, the roots are waiting.' });
