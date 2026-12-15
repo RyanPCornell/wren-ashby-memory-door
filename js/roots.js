@@ -3,7 +3,7 @@
 // WOULD have made, which is usually funny. Grafts are not bee words, so they are never counted in the Word Tracker.
 //   await graft({ job, parts: [['re-', 'again'], ...], answer: ['re-', 'memor'], makes: 'remember', why, tries: { 'un-+memor': '...' } })
 // Every meaning used here must be in the table in STORY.md, with its source.
-import { SFX, say } from './spell.js?v=1';
+import { SFX, say } from './spell.js?v=2';
 
 const css = document.createElement('style');
 css.textContent = `

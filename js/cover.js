@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import * as TX from './tex.js?v=1';
 import { makeEngine } from './engine.js?v=1';
 import { makeVRMPerson } from './vrm.js?v=1';
-import { makeSpellUI } from './spell.js?v=1';
+import { makeSpellUI } from './spell.js?v=2';
 import { WORDS } from './block.js?v=1';
 import { makeQuill } from './hall.js?v=1';
 import { makeInkpup } from './creatures.js?v=1';
